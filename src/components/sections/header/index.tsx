@@ -1,9 +1,16 @@
 import cn from "classnames"
+import { SearchInput } from "../../ui/input"
 
 export const Header = () => {
   return (
-    <header className={cn('bg-red-400 w-full h-12.5')}>
-
+    <header className={cn(
+      'w-full px-3 py-5 shadow',
+      'md:px-8',
+      'xl:px-10',
+    )}>
+      <div className="">
+        <SearchInput placeholder="Search..."/>
+      </div>
     </header>
   )
 }

@@ -6,6 +6,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
 }
 
 /* Prevent font size inflation */
@@ -58,11 +59,21 @@ picture {
   display: block;
 }
 
+svg {
+  width: 100%;
+  height: 100%;
+}
+
 /* Inherit fonts for inputs and buttons */
 input, button,
 textarea, select {
   font-family: inherit;
   font-size: inherit;
+}
+
+input:focus {
+  border: none;
+  outline: none;
 }
 
 /* Make sure textareas without a rows attribute are not tiny */
