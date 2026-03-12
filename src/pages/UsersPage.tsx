@@ -8,7 +8,7 @@ export const UsersPage = () => {
 
   return (
     <div className={cn(
-      "flex gap-10 h-full overflow-auto min-h-0 py-5",
+      "relative flex gap-10 h-full overflow-auto min-h-0 py-5",
       'md:px-7',
       "2xl:px-15"
     )}>

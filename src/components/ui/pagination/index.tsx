@@ -22,10 +22,9 @@ export const Pagination = () => {
   return (
     <div className={cn(
       "flex items-center gap-2 backdrop-blur",
-      "fixed bottom-5 right-1/2 transform translate-x-1/2 p-2 rounded-2xl",
-      'xl:translate-x-0 xl:static'
+      "absolute bottom-0 right-1/2 transform translate-x-1/2 p-2 rounded-2xl",
     )}>
-      <PaginationButton onClick={handlePrev} disabled={page === 0}>
+      <PaginationButton onClick={handlePrev} disabled={page === 0} chevron={true}>
         <span className="block w-5 h-5">
           <ChevronIcon/>
         </span>
@@ -33,10 +32,11 @@ export const Pagination = () => {
       
       {paginationRange.map((item, i) =>
         typeof item === 'string' ? (
-          <span key={i} className="w-10 text-center">{item}</span>
+          <span key={i} className="w-10 text-center hidden sm:block">{item}</span>
         ) : (
           <PaginationButton
             key={i}
+            chevron={false}
             onClick={typeof item == 'number' 
               ? () => handlePageClick(item) 
               : () => {}
@@ -48,7 +48,7 @@ export const Pagination = () => {
         )
       )}
 
-      <PaginationButton onClick={handleNext} disabled={page === totalPages - 1}>
+      <PaginationButton onClick={handleNext} disabled={page === totalPages - 1} chevron={true}>
         <span className="block w-5 h-5 rotate-180">
           <ChevronIcon/>
         </span>
@@ -62,15 +62,17 @@ type TPaginationButton = {
   onClick?: () => void;
   disabled?: boolean;
   active?: boolean;
+  chevron: boolean
 };
 
-function PaginationButton({ children, onClick = () => {}, disabled = false, active = false }: TPaginationButton) {
+function PaginationButton({ children, onClick = () => {}, disabled = false, active = false, chevron }: TPaginationButton) {
   return (
     <button
       type="button"
       className={cn(
         'w-10 h-10 rounded border border-gray-200 shadow flex items-center justify-center disabled:opacity-50 cursor-pointer transition-all hover:scale-105',
         active ? 'bg-blue-600 text-white' : 'bg-white',
+        (!active && !chevron) && 'hidden sm:block'
       )}
       onClick={onClick}
       disabled={disabled}
