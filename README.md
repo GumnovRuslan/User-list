@@ -37,8 +37,8 @@ Follow these steps to run the project locally:
 1. **Clone the repository**
 
 ```bash
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/GumnovRuslan/User-list.git
+cd user-list
 ```
 
 2. **Install dependencies**
