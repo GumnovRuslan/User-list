@@ -1,6 +1,6 @@
 import type { UsersResponse } from "../types/user"
 
-const BASE_URL = "https://dummyjson.com"
+const BASE_URL = import.meta.env.VITE_API_URL
 
 async function request<T>(url: string): Promise<T> {
   try {

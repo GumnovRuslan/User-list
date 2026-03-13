@@ -1,9 +1,9 @@
-import { getPaginationRange } from "./utils";
 import { useUsers } from "@/context/users/hook";
 import { ChevronIcon } from "@/components/icons";
 import cn from "classnames";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo } from "react";
+import { getPaginationRange } from "@/utils/pagination_range";
 
 export const Pagination = () => {
   const { page, setPage, total, limit } = useUsers();
