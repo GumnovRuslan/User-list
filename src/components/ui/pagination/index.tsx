@@ -2,33 +2,38 @@ import { getPaginationRange } from "./utils";
 import { useUsers } from "@/context/users/hook";
 import { ChevronIcon } from "@/components/icons";
 import cn from "classnames";
+import { AnimatePresence, motion } from "motion/react";
+import { useMemo } from "react";
 
 export const Pagination = () => {
   const { page, setPage, total, limit } = useUsers();
   const totalPages = Math.ceil(total / limit);
 
-  const paginationRange = getPaginationRange({
-    currentPage: page + 1,
-    totalPages,
-  });
+  const paginationRange = useMemo(
+    () => getPaginationRange({ currentPage: page + 1, totalPages }),
+    [page, totalPages]
+  )
 
   const handlePageClick = (p: number) => setPage(p - 1);
   const handlePrev = () => setPage(Math.max(page - 1, 0));
   const handleNext = () => setPage(Math.min(page + 1, totalPages - 1));
   
-
-  if(total <= limit) return null
-
   return (
-    <div className={cn(
+    <motion.div 
+      initial={{scale: 0.9, opacity: 0}}
+      animate={{scale: 1, opacity: 1}}
+      exit={{scale: 0.9, opacity: 0}}
+      className={cn(
       "flex items-center gap-2 backdrop-blur",
-      "absolute bottom-0 right-1/2 transform translate-x-1/2 p-2 rounded-2xl",
+      "absolute bottom-0 right-1/2 transform translate-x-1/2 p-3 rounded-2xl",
     )}>
       <PaginationButton onClick={handlePrev} disabled={page === 0} chevron={true}>
         <span className="block w-5 h-5">
           <ChevronIcon/>
         </span>
       </PaginationButton>
+
+      <AnimatePresence>
       
       {paginationRange.map((item, i) =>
         typeof item === 'string' ? (
@@ -47,13 +52,14 @@ export const Pagination = () => {
           </PaginationButton>
         )
       )}
+      </AnimatePresence>
 
       <PaginationButton onClick={handleNext} disabled={page === totalPages - 1} chevron={true}>
         <span className="block w-5 h-5 rotate-180">
           <ChevronIcon/>
         </span>
       </PaginationButton>
-    </div>
+    </motion.div>
   );
 };
 
@@ -65,21 +71,29 @@ type TPaginationButton = {
   chevron: boolean
 };
 
-function PaginationButton({ children, onClick = () => {}, disabled = false, active = false, chevron }: TPaginationButton) {
+function PaginationButton({ 
+  children, onClick = () => {}, 
+  disabled = false, 
+  active = false, 
+  chevron 
+}: TPaginationButton) {
   return (
-    <button
+    <motion.button
+      initial={{scale: 0.9}}
+      animate={{scale: 1}}
+      exit={{scale: 0.9}}
+      whileHover={{scale: 1.1}}
       type="button"
       className={cn(
-        'w-10 h-10 rounded border border-gray-200 shadow flex items-center justify-center disabled:opacity-50 cursor-pointer transition-all hover:scale-105',
+        'w-10 h-10 rounded border border-gray-200 shadow flex items-center justify-center disabled:opacity-40 cursor-pointer',
         active ? 'bg-blue-600 text-white' : 'bg-white',
-        (!active && !chevron) && 'hidden sm:block'
+        (!active && !chevron) && 'hidden sm:block',
+        (disabled || active) && 'pointer-events-none'
       )}
       onClick={onClick}
       disabled={disabled}
     >
-      <span className="">
-        {children}
-      </span>
-    </button>
+      {children}
+    </motion.button>
   );
 }

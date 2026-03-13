@@ -1,5 +1,6 @@
 import { useUsers } from "@/context/users/hook"
 import { UsersIcon } from "@/components/icons"
+import { Counter } from "@/components/ui/counter"
 import cn from "classnames"
 
 export const Sidebar = () => {
@@ -8,8 +9,7 @@ export const Sidebar = () => {
   return (
     <div className={cn(
       "fixed left-full invisible ",
-      "md:static visible",
-      'xl:flex xl:flex-col xl:gap-5 xl:w-[20%] '
+      'xl:flex xl:flex-col xl:gap-5 xl:w-[20%] xl:static visible'
     )}>
       <div className="py-5 border-b-2 border-gray-100">
         <span className="block text-3xl font-bold mb-2">Users</span>
@@ -18,7 +18,12 @@ export const Sidebar = () => {
           <span className="text-blue-700 w-7 h-7">
             <UsersIcon/>
           </span>
-          <span className="text-2xl font-semibold">{total}</span>
+          <Counter 
+            className="text-2xl font-semibold" 
+            from={0} 
+            to={total} 
+            durationSpeed={1}
+          />
         </div>
       </div>
 

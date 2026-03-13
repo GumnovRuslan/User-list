@@ -9,6 +9,7 @@ export type UsersContextType = {
   total: number
   search: string
   limit: number
+  error: string | null
   setPage: (page: number) => void
   setSearch: (value: string) => void
 }

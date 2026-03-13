@@ -12,11 +12,11 @@ export function getPaginationRange({
   sign = "..."
 }: TProps): PaginationItem[] {
   if (currentPage < 1 || currentPage > totalPages || totalPages < 1) {
-    console.error(
-      "Pagination is not valid data",
-      `currentPage: ${currentPage}`,
-      `totalPages: ${totalPages}`
-    );
+    // console.error(
+    //   "Pagination is not valid data",
+    //   `currentPage: ${currentPage}`,
+    //   `totalPages: ${totalPages}`
+    // );
     return [];
   }
 
